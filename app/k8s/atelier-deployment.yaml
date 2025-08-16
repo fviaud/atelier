@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atelier-deployment
+  namespace: atelier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atelier
+  template:
+    metadata:
+      labels:
+        app: atelier
+    spec:
+      containers:
+        - name: atelier-container
+          image: localhost:5000/atelier:0.2
+          imagePullPolicy: Always

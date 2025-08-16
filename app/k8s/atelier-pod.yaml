@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: atelier-pod
+  namespace: atelier
+spec:
+  containers:
+    - name: atelier-container
+      image: localhost:5000/atelier:0.1
+      imagePullPolicy: Always
+ 
