@@ -11,4 +11,4 @@ rm argocd-linux-amd64
 
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
 
- password: pCKA5vWUJvx2fdBS       
+        
