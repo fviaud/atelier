@@ -1,0 +1,26 @@
+# Tiltfile for managing Kubernetes resources
+
+# Load the Kubernetes YAML files
+k8s_yaml('k8s/atelier-namespace.yaml')
+k8s_yaml('k8s/atelier-deployment.yaml')
+k8s_yaml('k8s/atelier-service.yaml')
+k8s_yaml('k8s/atelier-ingress.yaml')
+
+
+docker_build(
+    'localhost:5000/atelier', '.',
+    live_update=[
+        sync('./index.html', '/usr/share/nginx/html/index.html'),
+    ]
+)
+# k8s_resource('my-deployment', port_for_service('my-service'))
+
+# Optionally, you can set up live updates for your resources
+# For example:
+# k8s_resource('my-deployment', 
+#               port=8080, 
+#               live_update=[
+#                   sync('./src', '/app/src'),
+#                   run('npm install', trigger='src/package.json'),
+#               ])
+
