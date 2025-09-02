@@ -15,6 +15,6 @@ spec:
     spec:
       containers:
         - name: atelier-container
-          image: localhost:5000/atelier:0.2
+          image: localhost:5000/atelier:0.1
           # image: localhost:5000/atelier:latest
           imagePullPolicy: Always
